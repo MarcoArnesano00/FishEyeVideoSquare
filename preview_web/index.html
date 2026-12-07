@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>FishEyeVideo Square — Live Preview</title>
+  <link rel="icon" href="assets/AppIcon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== CAMERA SCREEN ==================== -->
+    <div id="cameraScreen" class="screen">
+      <!-- Top Control Bar (56px) -->
+      <header id="topBar" class="top-bar">
+        <!-- Idle Controls -->
+        <div id="topIdleRow" class="top-bar-row">
+          <div id="flashCluster" class="flash-cluster">
+            <button id="btnFlashToggle" class="icon-btn" aria-label="Flash Mode"></button>
+            <div id="flashInlineOptions" class="flash-inline hidden">
+              <button class="icon-btn flash-opt" data-flash="auto" aria-label="Flash Auto"></button>
+              <button class="icon-btn flash-opt" data-flash="off" aria-label="Flash Off"></button>
+              <button class="icon-btn flash-opt" data-flash="on" aria-label="Flash On"></button>
+            </div>
+          </div>
+
+          <button id="btnSwitchCamera" class="icon-btn center-abs" aria-label="Switch Camera">
+            <svg viewBox="0 0 32 28" width="30" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M25.5 11A9.8 9.8 0 0 0 7.2 8.2M6.5 17a9.8 9.8 0 0 0 18.3 2.8"/>
+              <polyline points="22.5 11.4 25.8 11.4 25.8 8.1"/>
+              <polyline points="9.5 16.6 6.2 16.6 6.2 19.9"/>
+              <rect x="11.5" y="11" width="9" height="6.2" rx="1.2" fill="currentColor" stroke="none"/>
+              <circle cx="16" cy="14.1" r="1.7" fill="#000"/>
+            </svg>
+          </button>
+
+          <button id="btnSettings" class="icon-btn" aria-label="Settings">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+              <circle cx="14" cy="14" r="4.2"/>
+              <path d="M12.2 3.2h3.6l.6 2.6a8.6 8.6 0 0 1 2.2.9l2.3-1.3 2.5 2.5-1.3 2.3c.4.7.7 1.4.9 2.2l2.6.6v3.6l-2.6.6a8.6 8.6 0 0 1-.9 2.2l1.3 2.3-2.5 2.5-2.3-1.3a8.6 8.6 0 0 1-2.2.9l-.6 2.6h-3.6l-.6-2.6a8.6 8.6 0 0 1-2.2-.9l-2.3 1.3-2.5-2.5 1.3-2.3a8.6 8.6 0 0 1-.9-2.2l-2.6-.6v-3.6l2.6-.6c.2-.8.5-1.5.9-2.2L5.4 7.9l2.5-2.5 2.3 1.3c.7-.4 1.4-.7 2.2-.9l.6-2.6z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Recording Active Header (Ref 03) -->
+        <div id="topRecRow" class="top-bar-row hidden">
+          <div class="rec-spacer"></div>
+          <div class="rec-indicator">
+            <span class="rec-dot"></span>
+            <span id="recTimerLabel" class="rec-timer">00:00:00</span>
+          </div>
+          <button id="btnSettingsRec" class="icon-btn" aria-label="Settings">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+              <circle cx="14" cy="14" r="4.2"/>
+              <path d="M12.2 3.2h3.6l.6 2.6a8.6 8.6 0 0 1 2.2.9l2.3-1.3 2.5 2.5-1.3 2.3c.4.7.7 1.4.9 2.2l2.6.6v3.6l-2.6.6a8.6 8.6 0 0 1-.9 2.2l1.3 2.3-2.5 2.5-2.3-1.3a8.6 8.6 0 0 1-2.2.9l-.6 2.6h-3.6l-.6-2.6a8.6 8.6 0 0 1-2.2-.9l-2.3 1.3-2.5-2.5 1.3-2.3a8.6 8.6 0 0 1-.9-2.2l-2.6-.6v-3.6l2.6-.6c.2-.8.5-1.5.9-2.2L5.4 7.9l2.5-2.5 2.3 1.3c.7-.4 1.4-.7 2.2-.9l.6-2.6z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Import Editor Header -->
+        <div id="topImportRow" class="top-bar-row hidden">
+          <button id="btnImportCancel" class="text-btn">Cancel</button>
+          <span class="top-title">Import Photo</span>
+          <button id="btnSettingsImport" class="icon-btn" aria-label="Settings">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+              <circle cx="14" cy="14" r="4.2"/>
+              <path d="M12.2 3.2h3.6l.6 2.6a8.6 8.6 0 0 1 2.2.9l2.3-1.3 2.5 2.5-1.3 2.3c.4.7.7 1.4.9 2.2l2.6.6v3.6l-2.6.6a8.6 8.6 0 0 1-.9 2.2l1.3 2.3-2.5 2.5-2.3-1.3a8.6 8.6 0 0 1-2.2.9l-.6 2.6h-3.6l-.6-2.6a8.6 8.6 0 0 1-2.2-.9l-2.3 1.3-2.5-2.5 1.3-2.3a8.6 8.6 0 0 1-.9-2.2l-2.6-.6v-3.6l2.6-.6c.2-.8.5-1.5.9-2.2L5.4 7.9l2.5-2.5 2.3 1.3c.7-.4 1.4-.7 2.2-.9l.6-2.6z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Centered 1:1 Square Viewfinder -->
+      <main class="viewfinder-stage">
+        <div id="viewfinderBox" class="viewfinder-square">
+          <canvas id="glCanvas"></canvas>
+          <video id="cameraVideo" playsinline autoplay muted class="hidden-video"></video>
+
+          <!-- Focus Reticle #00FEFC -->
+          <div id="focusReticle" class="focus-reticle hidden">
+            <span class="tick t-top"></span>
+            <span class="tick t-bottom"></span>
+            <span class="tick t-left"></span>
+            <span class="tick t-right"></span>
+          </div>
+
+          <!-- Zoom Badge -->
+          <div id="zoomBadge" class="zoom-badge hidden">1.0x</div>
+
+          <!-- Floating Side Controls: [↓] Import (Left) & [✦] Particles (Right) -->
+          <label id="btnImportFloating" class="floating-btn floating-left" aria-label="Import Photo">
+            <input id="importFileInput" type="file" accept="image/*" hidden />
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="3" x2="12" y2="16"/>
+              <polyline points="7 11 12 16 17 11"/>
+              <line x1="4" y1="20" x2="20" y2="20"/>
+            </svg>
+          </label>
+
+          <button id="btnParticlesFloating" class="floating-btn floating-right" aria-label="Particle Effects">
+            <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor">
+              <path d="M12 2l1.8 5.6L19.5 9.5l-5.7 1.9L12 17l-1.8-5.6L4.5 9.5l5.7-1.9L12 2zm7.2 12.2l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6zM5.2 14.8l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/>
+            </svg>
+          </button>
+
+          <!-- Shutter White Flash Overlay -->
+          <div id="shutterFlash" class="shutter-flash"></div>
+
+          <!-- Toast Banner -->
+          <div id="toastBanner" class="toast-banner hidden"></div>
+        </div>
+      </main>
+
+      <!-- Bottom Control Zone (128px) -->
+      <footer class="bottom-zone">
+        <!-- Standard Bottom Bar (Photo / Video / Recording) -->
+        <div id="bottomMainBar" class="bottom-main">
+          <div id="modeSelectorRow" class="mode-selector">
+            <button id="btnModePhoto" class="mode-btn active">Photo</button>
+            <button id="btnModeVideo" class="mode-btn">Video</button>
+          </div>
+
+          <div class="bottom-actions">
+            <!-- Left: Gallery Thumb OR In-Recording Photo Snap -->
+            <button id="btnGallery" class="gallery-thumb-btn" aria-label="Open Gallery">
+              <img id="latestThumbImg" alt="" class="hidden" />
+            </button>
+
+            <button id="btnInRecPhoto" class="inrec-photo-btn hidden" aria-label="Take Photo While Recording">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="#000">
+                <path d="M9 4L7.17 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.17L15 4H9zm3 14a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+              </svg>
+            </button>
+
+            <!-- Center: Morphing Shutter -->
+            <button id="btnShutter" class="shutter-btn mode-photo" aria-label="Shutter">
+              <span class="shutter-inner"></span>
+            </button>
+
+            <!-- Right: Authentic FishLensIcon -->
+            <button id="btnFishLenses" class="fish-btn" aria-label="Select Fisheye Lens">
+              <svg viewBox="0 0 100 86" width="44" height="38" fill="currentColor" fill-rule="evenodd">
+                <path d="M4,41 C22,12 50,3 72,5 Q66,19 72,31 L94,22 Q85,36 86,43 L94,64 L72,55 Q70,69 78,81 C56,79 40,72 30,67 L24,83 L21,62 Q10,55 4,41 Z M27,31 A7,7 0 1,0 27,45 A7,7 0 1,0 27,31 Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Import Editor Bottom Bar -->
+        <div id="bottomImportBar" class="bottom-import hidden">
+          <label class="import-new-btn">
+            <input id="importNewFileInput" type="file" accept="image/*" hidden />
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/>
+              <path d="M21 16l-5-5L6 20"/>
+            </svg>
+            <span>New</span>
+          </label>
+
+          <button id="btnSaveImported" class="save-imported-btn">SAVE</button>
+
+          <button id="btnFishLensesImport" class="fish-btn" aria-label="Select Fisheye Lens">
+            <svg viewBox="0 0 100 86" width="44" height="38" fill="currentColor" fill-rule="evenodd">
+              <path d="M4,41 C22,12 50,3 72,5 Q66,19 72,31 L94,22 Q85,36 86,43 L94,64 L72,55 Q70,69 78,81 C56,79 40,72 30,67 L24,83 L21,62 Q10,55 4,41 Z M27,31 A7,7 0 1,0 27,45 A7,7 0 1,0 27,31 Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 9-Lens Carousel Drawer (#444344 track + [X]) -->
+        <div id="lensDrawer" class="drawer hidden">
+          <div class="drawer-header">
+            <div id="drawerModeSelector" class="mode-selector">
+              <button id="btnDrawerModePhoto" class="mode-btn active">Photo</button>
+              <button id="btnDrawerModeVideo" class="mode-btn">Video</button>
+            </div>
+            <button id="btnCloseLensDrawer" class="drawer-close-btn" aria-label="Close Lenses">✕</button>
+          </div>
+          <div id="lensTrack" class="carousel-track"></div>
+        </div>
+
+        <!-- 9-Particle Drawer + Real-Time Density Slider -->
+        <div id="particleDrawer" class="drawer hidden">
+          <div class="drawer-header particle-header">
+            <div id="densitySliderGroup" class="density-group hidden">
+              <span class="density-label">Density</span>
+              <input id="densitySlider" type="range" min="0" max="100" value="50" />
+              <span id="densityValue" class="density-pct">50%</span>
+            </div>
+            <span id="particlesTitle" class="particles-title">Particles</span>
+            <button id="btnCloseParticleDrawer" class="drawer-close-btn" aria-label="Close Particles">✕</button>
+          </div>
+          <div id="particleTrack" class="carousel-track"></div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ==================== PERMISSION / DEMO OVERLAY ==================== -->
+    <div id="permissionOverlay" class="permission-overlay hidden">
+      <div class="perm-card">
+        <div class="perm-icon">📷</div>
+        <h2>Camera Access Required</h2>
+        <p id="permMessage">FishEyeVideo Square needs access to your camera to preview and record real-time 1:1 fisheye media.</p>
+        <button id="btnRetryCamera" class="cyan-cta">Enable Camera</button>
+        <button id="btnStartDemoMode" class="secondary-cta">Try Live Demo Scene (No Camera)</button>
+      </div>
+    </div>
+
+    <!-- ==================== CLASSIC SETTINGS MODAL (Ref 09-11) ==================== -->
+    <div id="settingsModal" class="modal-scrim hidden">
+      <div class="classic-dialog">
+        <div class="classic-dialog-title">Settings</div>
+        <div class="classic-dialog-divider"></div>
+
+        <button id="btnOpenResolutionList" class="spinner-row">
+          <span id="currentResolutionText">3024 x 3024</span>
+          <span class="spinner-triangle"></span>
+        </button>
+
+        <button id="btnOpenFilterList" class="spinner-row">
+          <span id="currentFilterText">none</span>
+          <span class="spinner-triangle"></span>
+        </button>
+
+        <div class="classic-sep"></div>
+        <button id="btnSettingsOk" class="classic-ok-btn">OK</button>
+      </div>
+    </div>
+
+    <!-- Classic Dropdown Overlay List -->
+    <div id="dropdownModal" class="modal-scrim hidden">
+      <div id="dropdownList" class="classic-dropdown-list"></div>
+    </div>
+
+    <!-- ==================== INTERNAL GALLERY VIEWER (Ref 20-23) ==================== -->
+    <div id="galleryScreen" class="screen overlay-screen hidden">
+      <header class="top-bar">
+        <div id="galViewerHeader" class="top-bar-row">
+          <button id="btnGalBack" class="gal-back-btn">
+            <span class="gal-chevron">‹</span>
+            <img src="assets/AppIcon.png" alt="App" class="gal-app-icon" />
+          </button>
+
+          <div class="gal-actions">
+            <button id="btnGalGrid" class="icon-btn" aria-label="Grid View">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+                <rect x="3" y="3" width="8" height="8" rx="1"/>
+                <rect x="13" y="3" width="8" height="8" rx="1"/>
+                <rect x="3" y="13" width="8" height="8" rx="1"/>
+                <rect x="13" y="13" width="8" height="8" rx="1"/>
+              </svg>
+            </button>
+            <button id="btnGalInfo" class="icon-btn" aria-label="Media Info">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9.5"/>
+                <line x1="12" y1="10.5" x2="12" y2="16.5"/>
+                <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <button id="btnGalShare" class="icon-btn" aria-label="Share / Download">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/>
+                <polyline points="7 8 12 3 17 8"/>
+                <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>
+              </svg>
+            </button>
+            <button id="btnGalDelete" class="icon-btn" aria-label="Delete">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+                <path d="M6 7h12l-1 14H7L6 7zm3-3h6l1 2H8l1-2zM4 6h16v1.5H4z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="galGridHeader" class="top-bar-row hidden">
+          <button id="btnGridBack" class="gal-back-btn">
+            <span class="gal-chevron">‹</span>
+            <img src="assets/AppIcon.png" alt="App" class="gal-app-icon" />
+          </button>
+          <button id="btnGridCancelSelect" class="text-btn hidden">CANCEL</button>
+          <span id="gridSelectedCount" class="top-title hidden">0 Selected</span>
+          <button id="btnGridSelect" class="text-btn bold">SELECT</button>
+          <div id="gridBatchActions" class="gal-actions hidden">
+            <button id="btnBatchShare" class="icon-btn" aria-label="Share Selected">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/><polyline points="7 8 12 3 17 8"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>
+              </svg>
+            </button>
+            <button id="btnBatchDelete" class="icon-btn" aria-label="Delete Selected">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+                <path d="M6 7h12l-1 14H7L6 7zm3-3h6l1 2H8l1-2zM4 6h16v1.5H4z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Single Viewer Stage -->
+      <div id="galViewerStage" class="gal-viewer-stage">
+        <div id="galEmptyState" class="gal-empty">No captured media yet</div>
+        <img id="galViewerImg" class="gal-media hidden" alt="Captured fisheye photo" />
+        <video id="galViewerVid" class="gal-media hidden" controls playsinline></video>
+        <div id="galNavArrows" class="gal-nav hidden">
+          <button id="btnGalPrev" class="gal-nav-btn">‹</button>
+          <span id="galCounter" class="gal-counter">1 / 1</span>
+          <button id="btnGalNext" class="gal-nav-btn">›</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Grid Stage (Ref 24) -->
+      <div id="galGridStage" class="gal-grid-stage hidden"></div>
+
+      <!-- Classic Path Info Dialog (Ref 21) -->
+      <div id="pathModal" class="modal-scrim hidden">
+        <div class="classic-dialog">
+          <div class="classic-dialog-title">Path</div>
+          <div class="classic-dialog-divider"></div>
+          <div class="classic-dialog-body">
+            <div id="pathFilename" class="path-filename"></div>
+            <div id="pathMeta" class="path-meta"></div>
+          </div>
+          <div class="classic-sep"></div>
+          <button id="btnPathOk" class="classic-ok-btn">OK</button>
+        </div>
+      </div>
+
+      <!-- Classic Delete Confirm Dialog (Ref 23) -->
+      <div id="deleteModal" class="modal-scrim hidden">
+        <div class="classic-dialog">
+          <div id="deleteDialogMsg" class="classic-dialog-body delete-msg">Are you sure to delete?</div>
+          <div class="classic-sep"></div>
+          <div class="classic-dual-btns">
+            <button id="btnDeleteCancel" class="classic-ok-btn">Cancel</button>
+            <div class="classic-vsep"></div>
+            <button id="btnDeleteYes" class="classic-ok-btn">Yes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

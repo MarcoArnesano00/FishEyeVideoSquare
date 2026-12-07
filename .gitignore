@@ -1,0 +1,18 @@
+# Asset di riferimento personali (screenshot/video privati — mai caricare su GitHub)
+reference_assets/
+
+# macOS / Xcode
+.DS_Store
+*.xcuserdata
+*.xcscmblueprint
+DerivedData/
+FishEyeVideoSquare/build/
+Payload/
+*.ipa
+
+# Certificati TLS locali generati da preview_web/serve_android.py
+preview_web/.cert/
+
+# Python
+__pycache__/
+*.pyc

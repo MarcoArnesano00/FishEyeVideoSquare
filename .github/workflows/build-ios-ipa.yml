@@ -1,0 +1,90 @@
+name: Build iOS IPA (Unsigned for Sideloadly / SideStore)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "Bundle Identifier univoco (opzionale, es. com.tuonome.fisheyevideo.square)"
+        required: false
+        default: "com.fisheyevideo.square.local"
+  push:
+    branches: ["main", "master"]
+    paths:
+      - "FishEyeVideoSquare/**"
+      - ".github/workflows/build-ios-ipa.yml"
+  pull_request:
+    paths:
+      - "FishEyeVideoSquare/**"
+      - ".github/workflows/build-ios-ipa.yml"
+
+jobs:
+  build-ios-ipa:
+    name: Compile Swift + Metal & Package .ipa
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode & Swift version
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Pre-build Sideloading & Privacy Audit
+        run: |
+          set -euo pipefail
+          # Verifica 0 file .entitlements (compatibilità Personal Team / Sideloadly / SideStore)
+          ENT_COUNT=$(find FishEyeVideoSquare -name "*.entitlements" | wc -l | tr -d ' ')
+          if [ "$ENT_COUNT" -ne 0 ]; then
+            echo "ERRORE: trovati file .entitlements nel progetto iOS!"
+            exit 1
+          fi
+          # Verifica 4/4 chiavi privacy in Info.plist
+          PLIST="FishEyeVideoSquare/FishEyeVideoSquare/App/Info.plist"
+          for KEY in NSCameraUsageDescription NSMicrophoneUsageDescription NSPhotoLibraryAddUsageDescription NSPhotoLibraryUsageDescription; do
+            /usr/libexec/PlistBuddy -c "Print :$KEY" "$PLIST" >/dev/null
+          done
+          echo "Audit Sideloading & Info.plist superato."
+
+      - name: Build FishEyeVideoSquare (Release, arm64 iphoneos, unsigned)
+        env:
+          BUNDLE_ID: ${{ github.event.inputs.bundle_id || 'com.fisheyevideo.square.local' }}
+        run: |
+          set -euo pipefail
+          cd FishEyeVideoSquare
+          xcodebuild \
+            -project FishEyeVideoSquare.xcodeproj \
+            -scheme FishEyeVideoSquare \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            build
+
+      - name: Verify Metal Library & Package .ipa
+        run: |
+          set -euo pipefail
+          APP_PATH="FishEyeVideoSquare/build/Build/Products/Release-iphoneos/FishEyeVideoSquare.app"
+          test -d "$APP_PATH"
+          test -f "$APP_PATH/default.metallib" || { echo "ERRORE: default.metallib non compilato!"; exit 1; }
+          test -f "$APP_PATH/Assets.car" || { echo "ERRORE: Assets.car mancante!"; exit 1; }
+          echo "Verifica Metal shader (default.metallib) e Assets.car superata!"
+
+          rm -rf Payload FishEyeVideoSquare.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r -y FishEyeVideoSquare.ipa Payload
+          ls -lh FishEyeVideoSquare.ipa
+
+      - name: Upload FishEyeVideoSquare.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FishEyeVideoSquare-iOS-IPA
+          path: FishEyeVideoSquare.ipa
+          retention-days: 30
+          if-no-files-found: error
