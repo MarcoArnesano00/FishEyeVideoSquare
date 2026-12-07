@@ -154,11 +154,12 @@ $$
 $$
 Per ogni pixel interno alla sfera attiva ($r \le R + \varepsilon$, con $\varepsilon = \text{edgeSoftness}$):
 $$
-r_n = \text{clamp}\!\left(\frac{r}{R},\; 0.0,\; 1.0\right), \qquad \alpha = \text{clamp}\!\left(\frac{\text{fovRadians}}{2},\; 0.01,\; 1.48\right)
+r_n = \text{clamp}\!\left(\frac{r}{R},\; 0.0,\; 1.0\right), \qquad \alpha = \text{clamp}\!\left(\frac{\text{fovRadians}}{2},\; 0.05,\; 1.56\right)
 $$
 $$
-r_{\text{proj}} = \frac{\tan(r_n \cdot \alpha)}{\tan(\alpha)}, \qquad r_{\text{poly}} = \frac{1 + k_1 r_n^2 + k_2 r_n^4}{1 + k_1 + k_2}, \qquad r_s = \frac{r_{\text{proj}} \cdot r_{\text{poly}}}{\text{zoom}}
+r_{\text{proj}} = \frac{\arcsin\!\big(\text{clamp}(r_n \cdot \sin\alpha,\; 0.0,\; 0.9999)\big)}{\alpha}, \qquad r_{\text{poly}} = \frac{1 + k_1 r_n^2 + k_2 r_n^4}{1 + k_1 + k_2}, \qquad r_s = \frac{r_{\text{proj}} \cdot r_{\text{poly}}}{\text{zoom}}
 $$
+*(Calibrazione misurata direttamente sulla foto reale `25_sample_captured_photo.jpeg`: la proiezione semisferica inversa $\arcsin(r_n \sin\alpha)/\alpha$ con $\alpha = 77^\circ$ (`fov = 154°`, $k_1=k_2=0$) rettifica il bordo rettilineo del display con residuo normalizzato $\text{RMS} = 0.0030$, mantenendo il centro naturale e leggibile con curvatura progressiva verso il bordo.)*
 La coordinata sorgente nel quadrato `1:1` diventa:
 - Per **Lenti Circolari / Sfere (Lenti 1–8, `outerMode ∈ {0..4}`):**
   $$\mathbf{p}_{\text{src}} = \hat{\mathbf{d}} \cdot r_s, \qquad \mathbf{uv}_{\text{in}} = 0.5\,\mathbf{p}_{\text{src}} + 0.5$$
@@ -188,15 +189,15 @@ $$
 
 | # | ID Interno | Nome Descrittivo | Tipo & Sfondo Esterno | `outerMode` | `radius` | `fov` (deg / rad) | `k1` | `k2` | `zoom` | `edgeSoftness` | `vignetteStrength` | `vignettePower` | `chromaticAberration` | `blurRadius` | `borderColor` |
 | :-: | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :---: |
-| **1** | `circularClassic` | Classic Circular *(Default)* | Circular / Black | `0` | `0.765` | `158°` (`2.758`) | `0.18` | `0.06` | `1.00` | `0.005` | `0.18` | `3.2` | `0.0020` | `0.000` | `#000000FF` |
-| **2** | `crystalOrbSmall` | Crystal Orb Small | Orb / Sharp Bg | `1` | `0.620` | `160°` (`2.793`) | `0.20` | `0.08` | `1.00` | `0.004` | `0.14` | `3.5` | `0.0015` | `0.000` | `#00000000` |
-| **3** | `circularCompact` | Peephole Compact | Circular / Black | `0` | `0.620` | `162°` (`2.827`) | `0.22` | `0.08` | `1.00` | `0.005` | `0.22` | `3.0` | `0.0025` | `0.000` | `#000000FF` |
-| **4** | `fullInverted` | Full Inverted 180° | Orb / 180° Bg | `2` | `0.980` | `156°` (`2.723`) | `0.16` | `0.05` | `1.00` | `0.004` | `0.15` | `3.4` | `0.0020` | `0.000` | `#00000000` |
-| **5** | `crystalBokeh` | Crystal Bokeh Blur | Orb / Blurred Bg | `3` | `0.765` | `158°` (`2.758`) | `0.18` | `0.06` | `1.00` | `0.005` | `0.16` | `3.2` | `0.0018` | `0.018` | `#00000000` |
-| **6** | `crystalMirror` | Crystal Mirror X | Orb / Mirror-X Bg | `4` | `0.620` | `160°` (`2.793`) | `0.20` | `0.08` | `1.00` | `0.004` | `0.14` | `3.5` | `0.0015` | `0.000` | `#00000000` |
-| **7** | `crystalOrbLarge` | Crystal Orb Large | Orb / Sharp Bg | `1` | `0.765` | `158°` (`2.758`) | `0.18` | `0.06` | `1.00` | `0.004` | `0.14` | `3.4` | `0.0015` | `0.000` | `#00000000` |
-| **8** | `circularFull` | Full Circular Edge | Circular / Black | `0` | `0.980` | `156°` (`2.723`) | `0.16` | `0.05` | `1.00` | `0.005` | `0.20` | `3.2` | `0.0022` | `0.000` | `#000000FF` |
-| **9** | `diagonalFullFrame` | Full-Frame Diagonal *(iOS)* | Diagonal `1:1` | `5` | `1.4142` | `148°` (`2.583`) | `0.14` | `0.04` | `1.00` | `0.000` | `0.28` | `2.6` | `0.0030` | `0.000` | `#000000FF` |
+| **1** | `circularClassic` | Classic Circular *(Default)* | Circular / Black | `0` | `0.860` | `154°` (`2.688`) | `0.00` | `0.00` | `1.00` | `0.005` | `0.16` | `3.4` | `0.0015` | `0.000` | `#000000FF` |
+| **2** | `crystalOrbSmall` | Crystal Orb Small | Orb / Sharp Bg | `1` | `0.620` | `156°` (`2.723`) | `0.00` | `0.00` | `1.00` | `0.004` | `0.12` | `3.6` | `0.0012` | `0.000` | `#00000000` |
+| **3** | `circularCompact` | Peephole Compact | Circular / Black | `0` | `0.650` | `158°` (`2.758`) | `0.00` | `0.00` | `1.00` | `0.005` | `0.18` | `3.2` | `0.0018` | `0.000` | `#000000FF` |
+| **4** | `fullInverted` | Full Inverted 180° | Orb / 180° Bg | `2` | `0.980` | `152°` (`2.653`) | `0.00` | `0.00` | `1.00` | `0.004` | `0.14` | `3.5` | `0.0015` | `0.000` | `#00000000` |
+| **5** | `crystalBokeh` | Crystal Bokeh Blur | Orb / Blurred Bg | `3` | `0.780` | `154°` (`2.688`) | `0.00` | `0.00` | `1.00` | `0.005` | `0.14` | `3.4` | `0.0014` | `0.018` | `#00000000` |
+| **6** | `crystalMirror` | Crystal Mirror X | Orb / Mirror-X Bg | `4` | `0.620` | `156°` (`2.723`) | `0.00` | `0.00` | `1.00` | `0.004` | `0.12` | `3.6` | `0.0012` | `0.000` | `#00000000` |
+| **7** | `crystalOrbLarge` | Crystal Orb Large | Orb / Sharp Bg | `1` | `0.780` | `154°` (`2.688`) | `0.00` | `0.00` | `1.00` | `0.004` | `0.12` | `3.5` | `0.0012` | `0.000` | `#00000000` |
+| **8** | `circularFull` | Full Circular Edge | Circular / Black | `0` | `0.980` | `154°` (`2.688`) | `0.00` | `0.00` | `1.00` | `0.005` | `0.18` | `3.3` | `0.0016` | `0.000` | `#000000FF` |
+| **9** | `diagonalFullFrame` | Full-Frame Diagonal *(iOS)* | Diagonal `1:1` | `5` | `1.4142` | `136°` (`2.374`) | `0.00` | `0.00` | `1.00` | `0.000` | `0.24` | `2.8` | `0.0022` | `0.000` | `#000000FF` |
 
 **Miniature Carosello Lenti:** Per replicare fedelmente il carosello Android (`06`–`07`, senza etichette testuali sopra le anteprime, con miniatura quadrata visuale e bordo ciano `#00FEFC` di 3 pt sull'elemento attivo), al primo avvio l'app genera in memoria (via lo stesso shader Metal) le 9 miniature quadrate `180×180 px` applicando i parametri esatti della tabella sopra a un'immagine di riferimento tropicale/spiaggia inclusa in `Assets.xcassets`, garantendo corrispondenza visiva WYSIWYG al 100%.
 

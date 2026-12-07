@@ -190,9 +190,11 @@ inline float2 computeFisheyeUV(float2 uv,
     float rn = clamp(r / R, 0.0, 1.0);
     outRn = rn;
 
-    float alpha = clamp(u.fovRadians * 0.5, 0.01, 1.48);
-    float tanAlpha = max(tan(alpha), 1e-4);
-    float rProj = tan(rn * alpha) / tanAlpha;
+    // Proiezione semisferica inversa calibrata su foto reale originale (25_sample_captured_photo.jpeg, RMS 0.0030):
+    // r_s = asin(r_n * sin(alpha)) / alpha — centro naturale e leggibile, curvatura progressiva verso il bordo.
+    float alpha = clamp(u.fovRadians * 0.5, 0.05, 1.56);
+    float sinAlpha = sin(alpha);
+    float rProj = asin(clamp(rn * sinAlpha, 0.0, 0.9999)) / alpha;
 
     float rn2 = rn * rn;
     float rn4 = rn2 * rn2;

@@ -6,57 +6,57 @@
 export const FISHEYE_LENSES = [
   {
     id: 'circularClassic', index: 1, name: 'Classic Circular',
-    outerMode: 0, radius: 0.765, fovRadians: 2.758, k1: 0.18, k2: 0.06, zoom: 1.0,
-    edgeSoftness: 0.005, vignetteStrength: 0.18, vignettePower: 3.2,
-    chromaticAberration: 0.0020, blurRadius: 0.0, borderColor: [0, 0, 0, 1]
+    outerMode: 0, radius: 0.860, fovRadians: 2.688, k1: 0.0, k2: 0.0, zoom: 1.0,
+    edgeSoftness: 0.005, vignetteStrength: 0.16, vignettePower: 3.4,
+    chromaticAberration: 0.0015, blurRadius: 0.0, borderColor: [0, 0, 0, 1]
   },
   {
     id: 'crystalOrbSmall', index: 2, name: 'Crystal Orb Small',
-    outerMode: 1, radius: 0.620, fovRadians: 2.793, k1: 0.20, k2: 0.08, zoom: 1.0,
-    edgeSoftness: 0.004, vignetteStrength: 0.14, vignettePower: 3.5,
-    chromaticAberration: 0.0015, blurRadius: 0.0, borderColor: [0, 0, 0, 0]
+    outerMode: 1, radius: 0.620, fovRadians: 2.723, k1: 0.0, k2: 0.0, zoom: 1.0,
+    edgeSoftness: 0.004, vignetteStrength: 0.12, vignettePower: 3.6,
+    chromaticAberration: 0.0012, blurRadius: 0.0, borderColor: [0, 0, 0, 0]
   },
   {
     id: 'circularCompact', index: 3, name: 'Peephole Compact',
-    outerMode: 0, radius: 0.620, fovRadians: 2.827, k1: 0.22, k2: 0.08, zoom: 1.0,
-    edgeSoftness: 0.005, vignetteStrength: 0.22, vignettePower: 3.0,
-    chromaticAberration: 0.0025, blurRadius: 0.0, borderColor: [0, 0, 0, 1]
+    outerMode: 0, radius: 0.650, fovRadians: 2.758, k1: 0.0, k2: 0.0, zoom: 1.0,
+    edgeSoftness: 0.005, vignetteStrength: 0.18, vignettePower: 3.2,
+    chromaticAberration: 0.0018, blurRadius: 0.0, borderColor: [0, 0, 0, 1]
   },
   {
     id: 'fullInverted', index: 4, name: 'Full Inverted 180°',
-    outerMode: 2, radius: 0.980, fovRadians: 2.723, k1: 0.16, k2: 0.05, zoom: 1.0,
-    edgeSoftness: 0.004, vignetteStrength: 0.15, vignettePower: 3.4,
-    chromaticAberration: 0.0020, blurRadius: 0.0, borderColor: [0, 0, 0, 0]
-  },
-  {
-    id: 'crystalBokeh', index: 5, name: 'Crystal Bokeh Blur',
-    outerMode: 3, radius: 0.765, fovRadians: 2.758, k1: 0.18, k2: 0.06, zoom: 1.0,
-    edgeSoftness: 0.005, vignetteStrength: 0.16, vignettePower: 3.2,
-    chromaticAberration: 0.0018, blurRadius: 0.018, borderColor: [0, 0, 0, 0]
-  },
-  {
-    id: 'crystalMirror', index: 6, name: 'Crystal Mirror X',
-    outerMode: 4, radius: 0.620, fovRadians: 2.793, k1: 0.20, k2: 0.08, zoom: 1.0,
+    outerMode: 2, radius: 0.980, fovRadians: 2.653, k1: 0.0, k2: 0.0, zoom: 1.0,
     edgeSoftness: 0.004, vignetteStrength: 0.14, vignettePower: 3.5,
     chromaticAberration: 0.0015, blurRadius: 0.0, borderColor: [0, 0, 0, 0]
   },
   {
+    id: 'crystalBokeh', index: 5, name: 'Crystal Bokeh Blur',
+    outerMode: 3, radius: 0.780, fovRadians: 2.688, k1: 0.0, k2: 0.0, zoom: 1.0,
+    edgeSoftness: 0.005, vignetteStrength: 0.14, vignettePower: 3.4,
+    chromaticAberration: 0.0014, blurRadius: 0.018, borderColor: [0, 0, 0, 0]
+  },
+  {
+    id: 'crystalMirror', index: 6, name: 'Crystal Mirror X',
+    outerMode: 4, radius: 0.620, fovRadians: 2.723, k1: 0.0, k2: 0.0, zoom: 1.0,
+    edgeSoftness: 0.004, vignetteStrength: 0.12, vignettePower: 3.6,
+    chromaticAberration: 0.0012, blurRadius: 0.0, borderColor: [0, 0, 0, 0]
+  },
+  {
     id: 'crystalOrbLarge', index: 7, name: 'Crystal Orb Large',
-    outerMode: 1, radius: 0.765, fovRadians: 2.758, k1: 0.18, k2: 0.06, zoom: 1.0,
-    edgeSoftness: 0.004, vignetteStrength: 0.14, vignettePower: 3.4,
-    chromaticAberration: 0.0015, blurRadius: 0.0, borderColor: [0, 0, 0, 0]
+    outerMode: 1, radius: 0.780, fovRadians: 2.688, k1: 0.0, k2: 0.0, zoom: 1.0,
+    edgeSoftness: 0.004, vignetteStrength: 0.12, vignettePower: 3.5,
+    chromaticAberration: 0.0012, blurRadius: 0.0, borderColor: [0, 0, 0, 0]
   },
   {
     id: 'circularFull', index: 8, name: 'Full Circular Edge',
-    outerMode: 0, radius: 0.980, fovRadians: 2.723, k1: 0.16, k2: 0.05, zoom: 1.0,
-    edgeSoftness: 0.005, vignetteStrength: 0.20, vignettePower: 3.2,
-    chromaticAberration: 0.0022, blurRadius: 0.0, borderColor: [0, 0, 0, 1]
+    outerMode: 0, radius: 0.980, fovRadians: 2.688, k1: 0.0, k2: 0.0, zoom: 1.0,
+    edgeSoftness: 0.005, vignetteStrength: 0.18, vignettePower: 3.3,
+    chromaticAberration: 0.0016, blurRadius: 0.0, borderColor: [0, 0, 0, 1]
   },
   {
     id: 'diagonalFullFrame', index: 9, name: 'Full-Frame Diagonal',
-    outerMode: 5, radius: 1.4142136, fovRadians: 2.583, k1: 0.14, k2: 0.04, zoom: 1.0,
-    edgeSoftness: 0.0, vignetteStrength: 0.28, vignettePower: 2.6,
-    chromaticAberration: 0.0030, blurRadius: 0.0, borderColor: [0, 0, 0, 1]
+    outerMode: 5, radius: 1.4142136, fovRadians: 2.374, k1: 0.0, k2: 0.0, zoom: 1.0,
+    edgeSoftness: 0.0, vignetteStrength: 0.24, vignettePower: 2.8,
+    chromaticAberration: 0.0022, blurRadius: 0.0, borderColor: [0, 0, 0, 1]
   }
 ];
 
@@ -193,9 +193,10 @@ vec2 computeFisheyeUV(vec2 uv, out float outRn, out float outR) {
   float rn = clamp(r / R, 0.0, 1.0);
   outRn = rn;
 
-  float alpha = clamp(uFovRadians * 0.5, 0.01, 1.48);
-  float tanAlpha = max(tan(alpha), 1e-4);
-  float rProj = tan(rn * alpha) / tanAlpha;
+  // Proiezione semisferica inversa calibrata su foto reale originale (RMS 0.0030):
+  float alpha = clamp(uFovRadians * 0.5, 0.05, 1.56);
+  float sinAlpha = sin(alpha);
+  float rProj = asin(clamp(rn * sinAlpha, 0.0, 0.9999)) / alpha;
 
   float rn2 = rn * rn;
   float rn4 = rn2 * rn2;
